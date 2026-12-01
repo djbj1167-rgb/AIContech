@@ -7,6 +7,7 @@ import { pageGate, loadUser } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { requireNonFormBody, securityHeaders } from './middleware/security.js';
 import { adminRoutes } from './routes/admin/index.js';
+import { btiRoutes } from './routes/bti.routes.js';
 import { commonRoutes } from './routes/common.routes.js';
 import { fieldRoutes } from './routes/field/index.js';
 import { filesRoutes } from './routes/files.routes.js';
@@ -28,6 +29,7 @@ export function createApp() {
   app.use('/api/files', filesRoutes);
   app.use('/api/field', fieldRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/bti', btiRoutes); // 전국 교량·터널 현황 Open API 중계 (로그인 필요)
 
   /* ---------- 화면 ---------- */
   const pub = config.publicDir;
@@ -43,6 +45,11 @@ export function createApp() {
   app.use('/field', pageGate('field'), express.static(path.join(pub, 'field'), assets));
   app.get(['/admin', '/admin/'], pageGate('admin'), page('admin/index.html'));
   app.use('/admin', pageGate('admin'), express.static(path.join(pub, 'admin'), assets));
+
+  // 전국 교량·터널 현황 조회 화면: 로그인한 사용자(작업자·관리자 모두)가 볼 수 있다.
+  const loginGate = (req, res, next) => (req.user ? next() : res.redirect(302, '/login'));
+  app.get(['/bti', '/bti/'], loginGate, page('bti/index.html'));
+  app.use('/bti', loginGate, express.static(path.join(pub, 'bti'), assets));
 
   app.use('/shared', express.static(path.join(pub, 'shared'), assets));
   app.use('/assets', express.static(path.join(pub, 'assets'), assets));
