@@ -48,9 +48,21 @@ npm start                 # http://localhost:3000
 
 `.env`에 `GEMINI_API_KEY`(와 필요하면 `GEMINI_MODEL`)를 넣으면 실제 Gemini로 분석합니다. 비워 두면 '테스트 응답'(mock)이 나오며, 화면에 항상 그렇게 표시됩니다. 설정 항목은 `.env.example`을 참고하세요.
 
-## 배포
+## 배포 (Cloudflare Workers)
 
-Cloudflare 배포 방식으로 정리 중입니다. (이전의 Railway 배포 설정은 제거했습니다.)
+Cloudflare Workers 한 곳에 올립니다. 화면은 Workers Assets, 서버와 DB는 Durable Object(SQLite)가 맡습니다. 사진도 같은 DB에 저장하므로 별도 저장소(R2)가 필요 없습니다. 자세한 순서와 구조는 [docs/cloudflare.md](docs/cloudflare.md)를 보세요.
+
+1. Cloudflare 대시보드 → **Workers & Pages → Create → Import a repository**에서 이 저장소를 연결합니다. Worker 이름은 `safety-platform`(wrangler.jsonc의 name)이고, 빌드 명령은 비우고 배포 명령은 `npx wrangler deploy`입니다.
+2. 배포된 Worker의 **Settings → Variables and Secrets**에 **Secret**으로 다음 값을 추가합니다. (코드·저장소에는 넣지 않습니다.)
+
+| 이름 | 값 |
+|---|---|
+| `SEED_ADMIN_PASSWORD` | 관리자 비밀번호 (10자 이상) |
+| `SEED_FIELD_PASSWORD` | 작업자 비밀번호 (10자 이상) |
+| `GEMINI_API_KEY` | Gemini API 키 (생략하면 테스트 응답) |
+| `BTI_SERVICE_KEY` | 공공데이터포털 인증키 (생략하면 /bti 화면만 동작하지 않음) |
+
+3. 첫 실행 때 사용자가 없으면 예시 계정과 데이터를 자동으로 만듭니다(`AUTO_SEED`). 주소는 `https://safety-platform.<계정>.workers.dev`이고 상태 확인은 `/healthz`입니다.
 
 ## 전국 교량·터널 현황 (국토교통부 Open API)
 
