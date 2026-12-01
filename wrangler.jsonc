@@ -1,0 +1,33 @@
+{
+  // Cloudflare Workers 배포 설정. Cloudflare 대시보드에서 이 저장소를 연결할 때 Worker 이름은 아래 name과 같아야 합니다.
+  "name": "safety-platform",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 화면(HTML/JS/CSS)은 public/ 을 정적 파일로 올립니다. 로그인 확인은 Worker가 먼저 합니다.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+
+  // DB는 Durable Object의 SQLite를 씁니다. (사진도 같은 DB에 조각으로 저장)
+  "durable_objects": { "bindings": [{ "name": "APP", "class_name": "AppDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AppDO"] }],
+
+  // schema.sql 을 문자열로 불러오기 위한 설정
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+
+  // 비밀이 아닌 설정만 여기에 둡니다. 키·비밀번호(GEMINI_API_KEY, BTI_SERVICE_KEY,
+  // SEED_ADMIN_PASSWORD, SEED_FIELD_PASSWORD)는 대시보드의 Secret으로만 추가하세요.
+  "vars": {
+    "NODE_ENV": "production",
+    "AUTO_SEED": "true",
+    "GEMINI_MODEL": "gemini-2.5-flash"
+  },
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
