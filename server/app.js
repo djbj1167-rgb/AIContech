@@ -14,6 +14,9 @@ import { filesRoutes } from './routes/files.routes.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  // 프록시(Railway 등) 뒤에서는 실제 클라이언트 IP를 써야 로그인 시도 제한이 사용자별로 동작한다.
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
+  app.get('/healthz', (req, res) => res.json({ ok: true }));
   app.use(securityHeaders);
   app.use(loadUser);
 

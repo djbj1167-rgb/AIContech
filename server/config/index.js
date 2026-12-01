@@ -31,6 +31,8 @@ export const config = {
   storageDir: path.resolve(ROOT, env.STORAGE_DIR || 'storage/files'),
   publicDir: path.join(ROOT, 'public'),
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
+  // 프록시 단계 수. 운영(production)에서는 기본 1단계(호스팅 업체의 로드밸런서)로 본다.
+  trustProxy: env.TRUST_PROXY ? Number(env.TRUST_PROXY) : env.NODE_ENV === 'production' ? 1 : 0,
   sessionTtlMs: num(env.SESSION_TTL_HOURS, 12) * 3600e3,
   tzOffsetHours: num(env.TZ_OFFSET_HOURS, 9),
   limits: {
