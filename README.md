@@ -48,33 +48,16 @@ npm start                 # http://localhost:3000
 
 `.env`에 `GEMINI_API_KEY`(와 필요하면 `GEMINI_MODEL`)를 넣으면 실제 Gemini로 분석합니다. 비워 두면 '테스트 응답'(mock)이 나오며, 화면에 항상 그렇게 표시됩니다. 설정 항목은 `.env.example`을 참고하세요.
 
-## 배포 (Railway)
+## 배포
 
-Docker 이미지로 실행합니다. DB(SQLite)와 사진은 `/data`에 저장되므로 **영구 볼륨이 필수**입니다.
-
-1. Railway에서 **New Project → Deploy from GitHub repo**로 이 저장소를 선택합니다.
-2. 서비스의 **Volumes**에서 볼륨을 만들고 마운트 경로를 `/data`로 지정합니다.
-3. **Variables**에 아래 값을 넣습니다.
-
-| 변수 | 값 |
-|---|---|
-| `AUTO_SEED` | `true` (첫 실행 때 예시 계정·데이터 생성) |
-| `SEED_ADMIN_PASSWORD` | 관리자 비밀번호 (10자 이상) |
-| `SEED_FIELD_PASSWORD` | 작업자 비밀번호 (10자 이상) |
-| `GEMINI_API_KEY` | Gemini API 키 (생략하면 테스트 응답) |
-| `GEMINI_MODEL` | 선택. 기본값 `gemini-2.5-flash` |
-
-4. **Settings → Networking → Generate Domain**으로 주소를 만듭니다. HTTPS로 접속됩니다.
-5. 상태 확인 주소는 `/healthz`입니다.
-
-운영 환경에서는 로그인 쿠키에 `Secure`가 켜지므로 반드시 HTTPS 주소로 접속해야 합니다.
+Cloudflare 배포 방식으로 정리 중입니다. (이전의 Railway 배포 설정은 제거했습니다.)
 
 ## 전국 교량·터널 현황 (국토교통부 Open API)
 
 공공데이터포털의 「전국 교량 및 터널 현황정보」를 조회하는 기능입니다. 시도 코드를 넘기면 교량·고가차도·터널·지하차도의 위치, 안전등급(A~E), 점검일, 준공연도, 내진설계 여부를 받아옵니다. 자세한 사용법은 [docs/bti-module.md](docs/bti-module.md)를 보세요.
 
 - 화면: `/bti` (로그인한 사용자). 서버 중계: `/api/bti` (로그인 필요, 같은 요청은 서버에서 1시간 캐시). 클라이언트: `public/shared/bti-client.js`
-- 인증키는 서버 환경변수 `BTI_SERVICE_KEY`에만 둡니다. 공공데이터포털에서 **국토교통부_전국 교량 및 터널 현황정보**를 활용신청하면 자동 승인되고, 마이페이지에서 일반 인증키를 복사할 수 있습니다. Railway의 **Variables**에 추가하세요.
+- 인증키는 서버 환경변수 `BTI_SERVICE_KEY`에만 둡니다. 공공데이터포털에서 **국토교통부_전국 교량 및 터널 현황정보**를 활용신청하면 자동 승인되고, 마이페이지에서 일반 인증키를 복사할 수 있습니다. 배포 환경의 비밀 값(secret)에만 추가하고, 저장소에는 올리지 마세요.
 - 개발계정은 하루 5,000회 호출 한도가 있습니다. 화면에 "국토교통부 「전국 교량 및 터널 현황정보」" 출처를 표시합니다.
 
 ## 알아 둘 점
