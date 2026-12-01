@@ -1,22 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import defaultPolicy from './policy.json' with { type: 'json' };
+import defaultCards from './training-cards.json' with { type: 'json' };
 
-const here = path.dirname(fileURLToPath(import.meta.url));
+// Cloudflare Workers에서는 파일 경로가 없으므로 실패해도 넘어간다. (정책·교육 카드 JSON은 번들에 포함된다.)
+let here = '/';
+try { here = path.dirname(fileURLToPath(import.meta.url)); } catch { /* Workers */ }
 export const ROOT = path.resolve(here, '..', '..');
 
 // .env는 있으면 읽고, 이미 설정된 환경 변수는 덮어쓰지 않는다.
 const envFile = path.join(ROOT, '.env');
-if (fs.existsSync(envFile)) {
-  try { process.loadEnvFile(envFile); } catch { /* 잘못된 .env는 무시하고 기본값 사용 */ }
-}
+try {
+  if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+} catch { /* .env가 없거나 잘못되었으면 무시하고 기본값 사용 */ }
 
 const env = process.env;
 const num = (v, d) => (v !== undefined && v !== '' && Number.isFinite(Number(v)) ? Number(v) : d);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-const policyFile = env.POLICY_FILE ? path.resolve(ROOT, env.POLICY_FILE) : path.join(here, 'policy.json');
-const cardsFile = env.TRAINING_CARDS_FILE ? path.resolve(ROOT, env.TRAINING_CARDS_FILE) : path.join(here, 'training-cards.json');
 
 const geminiKey = (env.GEMINI_API_KEY || '').trim();
 const requestedProvider = (env.AI_PROVIDER || '').trim().toLowerCase();
@@ -53,8 +55,9 @@ export const config = {
     concurrency: num(env.AI_CONCURRENCY, 2),
     promptVersion: 'draft-1',
   },
-  policy: readJson(policyFile),
-  training: readJson(cardsFile),
+  // 환경 변수로 파일을 지정하면 그 파일을, 아니면 기본 파일(번들에 포함)을 쓴다.
+  policy: env.POLICY_FILE ? readJson(path.resolve(ROOT, env.POLICY_FILE)) : defaultPolicy,
+  training: env.TRAINING_CARDS_FILE ? readJson(path.resolve(ROOT, env.TRAINING_CARDS_FILE)) : defaultCards,
 };
 
 if (config.ai.provider === 'gemini' && !config.ai.gemini.apiKey) {
