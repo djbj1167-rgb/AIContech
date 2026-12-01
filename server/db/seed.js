@@ -1,16 +1,11 @@
 // 개발·시연용 예시 데이터: 현장, 계정, 기준 HTML의 샘플 결함 26건, 안전 자료 샘플.
 // 샘플 결함은 is_sample=1과 '샘플' AI 결과(is_test=1)로 표시되며, 실제 사진은 없다.
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { MODELS } from '../config/models.js';
 import { q, tx, nextId } from './index.js';
 import { hashPassword } from '../lib/password.js';
 import { addDays, dateKey, DAY } from '../lib/time.js';
 import { POLICY_VERSION, bandOf, scoreOf } from '../services/risk.js';
-
-const here = path.dirname(fileURLToPath(import.meta.url));
-const defects = JSON.parse(fs.readFileSync(path.join(here, 'seed', 'sample-defects.json'), 'utf8'));
+import defects from './seed/sample-defects.json' with { type: 'json' };
 
 const SITES = [
   { id: 'site-a', name: '가양대교 보수공사', model: 'bridge' },
