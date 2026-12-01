@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전국 교량·터널 현황 API 예제</title>
+<style>
+ body{margin:0;font:14px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111827;background:#f4f5f7}
+ main{max-width:960px;margin:0 auto;padding:24px 16px}
+ h1{font-size:20px;margin:0 0 4px}
+ .note{color:#6b7280;font-size:12.5px}
+ .regions{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+ button{font:inherit;border:1px solid #e4e7ec;background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer}
+ button.on{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
+ label{display:inline-flex;gap:6px;align-items:center;margin-bottom:10px}
+ #status{margin:8px 0}
+ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e7ec;border-radius:10px;overflow:hidden}
+ th,td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;font-size:13px}
+ th{background:#f7f8fa;color:#6b7280;font-weight:500}
+ .g{display:inline-block;min-width:24px;text-align:center;border-radius:5px;color:#fff;font-weight:700;font-size:12px;padding:1px 6px}
+</style>
+</head>
+<body>
+<main>
+ <div class="note"><a href="/">← 돌아가기</a></div>
+ <h1>전국 교량·터널 현황 (국토교통부 Open API)</h1>
+ <div class="note">시도를 고르면 해당 지역 교량·터널을 받아 안전등급이 낮은 순으로 보여줍니다.</div>
+ <div class="regions" id="regions"></div>
+ <label><input type="checkbox" id="nat"> 국도·고속도로 관리 시설 포함 <span class="note">(첫 조회 느림)</span></label>
+ <div id="status" class="note"></div>
+ <table><thead><tr><th>등급</th><th>이름</th><th>구분</th><th>시군구</th><th>준공</th><th>최종점검</th><th>내진</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script type="module" src="/bti/main.js"></script>
+</body>
+</html>
