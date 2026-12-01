@@ -1,0 +1,11 @@
+node_modules/
+data/
+storage/
+.env
+*.log
+.DS_Store
+
+# 점검·테스트 임시 출력
+*-out.txt
+*-check.txt
+test-summary.txt

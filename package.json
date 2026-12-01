@@ -1,0 +1,20 @@
+{
+  "name": "facility-safety-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "시설물 안전 점검 플랫폼: 작업자(/field), 관리자(/admin), 공통 서버",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node scripts/seed.js",
+    "check": "node scripts/check-refs.mjs",
+    "test": "node --test server/tests/"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

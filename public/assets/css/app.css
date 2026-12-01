@@ -1,0 +1,67 @@
+/* 작업자·관리자 화면 공통 추가 스타일 (base.css 위에 얹는다) */
+
+/* 헤더 */
+.sitesel{width:auto;max-width:220px;padding:7px 9px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:inherit;font-size:13px}
+.userbox{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);white-space:nowrap}
+nav button:focus-visible,.btn:focus-visible,.acard:focus-visible,.sitecard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* 입력 */
+.side input[type=number],.side input[type=password],.page input[type=text],.page input[type=date],.page input[type=number],.page select,.page textarea,
+.mbox input[type=number],.mbox select,.side select,.login-card input{width:100%;padding:8px 9px;border:1px solid var(--ln);border-radius:7px;font:inherit;font-size:13px;background:#fff;color:var(--tx)}
+.page textarea,.mbox textarea{min-height:60px;resize:vertical}
+.page select,.mbox select{width:100%}
+.mbox form .chips .btn,.page form .chips .btn{width:auto}
+label.f.chk{display:flex;align-items:center;gap:6px;margin:8px 0 3px}
+label.f.chk input{width:auto}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 12px}
+.formgrid .wide{grid-column:1/-1}
+.filterbar{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.filterbar input[type=text]{width:260px}
+
+/* 레이아웃 */
+.cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+@media(max-width:1000px){.cols2{grid-template-columns:1fr}}
+.locbox{position:relative;height:320px;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.locbox .viewer{position:absolute;inset:0;min-height:0}
+.locview{position:relative}
+.sitecard{cursor:pointer}
+.sitecard.on{border-color:var(--ac);background:#eef6fd}
+.noimg{display:flex;height:100%;align-items:center;justify-content:center;color:var(--mu);font-weight:700}
+.qopt button.sel{background:#dbeafe;border-color:var(--ac)}
+.rtable tr.row:hover td{background:#eef4fb}
+.rtable tr.row.sel td{background:#dbeafe}
+.onlyprint{display:none}
+.orig{white-space:pre-wrap;word-break:break-all;font-size:11px;background:#f1f5f9;border-radius:6px;padding:8px;max-height:220px;overflow:auto;margin:6px 0 0}
+details>summary{outline:none}
+
+/* 안전 자료 */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.recgrid{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.recgrid{grid-template-columns:1fr}}
+.reclist,.recdetail{min-width:0}
+.recdetail{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px;position:sticky;top:8px;max-height:calc(100vh - 80px);overflow:auto}
+.listhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.reclist .rtable{font-size:12px}
+.attlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.att{display:flex;gap:8px;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:6px;background:#fff;max-width:280px;font-size:12px}
+.att img{width:56px;height:44px;object-fit:cover;border-radius:5px;display:block}
+.att .pdf{display:flex;width:56px;height:44px;align-items:center;justify-content:center;border-radius:5px;background:#fee2e2;color:#991b1b;font-weight:800}
+.att a{word-break:break-all}
+
+/* 모달 상세 */
+.mbox .mb>div{min-width:0}
+.mbox .card{background:var(--p2)}
+
+/* 로그인 */
+.login-body{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.login-card{width:min(380px,92vw);background:#fff;border:1px solid var(--ln);border-radius:14px;padding:26px;box-shadow:0 10px 40px rgba(15,27,45,.12)}
+.login-card h1{font-size:18px;margin:0 0 6px}
+.login-card .banner{margin:12px 0 0}
+.login-card .btn.big{margin-top:14px}
+
+@media print{
+  .onlyprint{display:block;font-size:18px;margin:0 0 8px}
+  header,.userbox{display:none!important}
+  .page.printable{overflow:visible;height:auto}
+  .rtable{font-size:10px}
+}

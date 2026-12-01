@@ -1,0 +1,574 @@
+[
+ {
+  "id": "B-01",
+  "model": "bridge",
+  "member": "거더 G1",
+  "name": "P2 거더 단부",
+  "type": "crack",
+  "level": 3,
+  "pos": [
+   6,
+   7.3,
+   -3.26
+  ],
+  "dir": [
+   0,
+   0.1,
+   -1
+  ],
+  "spec": "균열폭 0.35mm + 누수",
+  "seed": 11,
+  "S": 3,
+  "E": 3
+ },
+ {
+  "id": "B-02",
+  "model": "bridge",
+  "member": "P1 교각 기둥",
+  "name": "P1 교각 기둥 하부",
+  "type": "rebar",
+  "level": 4,
+  "pos": [
+   -6,
+   3.2,
+   -2.62
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "spec": "주철근 노출 1.0m, 녹 진행",
+  "seed": 12,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-03",
+  "model": "bridge",
+  "member": "A1 교대",
+  "name": "A1 교대 전면부",
+  "type": "leak",
+  "level": 3,
+  "pos": [
+   -19,
+   3,
+   -4.26
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "spec": "지속 누수 + 백태 적층",
+  "seed": 13,
+  "S": 3,
+  "E": 3
+ },
+ {
+  "id": "B-04",
+  "model": "bridge",
+  "member": "데크 슬래브",
+  "name": "슬래브 하면 (P1~P2)",
+  "type": "spall",
+  "level": 2,
+  "pos": [
+   3,
+   8,
+   1
+  ],
+  "dir": [
+   0,
+   -0.6,
+   -1
+  ],
+  "spec": "표면 스케일링, 면적비 1% 미만",
+  "seed": 14,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-05",
+  "model": "bridge",
+  "member": "난간·파라펫",
+  "name": "우측 난간 (A1측)",
+  "type": "spall",
+  "level": 2,
+  "pos": [
+   -10,
+   9.2,
+   4.16
+  ],
+  "dir": [
+   0,
+   0.3,
+   1
+  ],
+  "spec": "표면 박리, 깊이 5mm 미만",
+  "seed": 15,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-06",
+  "model": "bridge",
+  "member": "난간·파라펫",
+  "name": "좌측 연석 (A2측)",
+  "type": "crack",
+  "level": 3,
+  "pos": [
+   12,
+   9.1,
+   -4.16
+  ],
+  "dir": [
+   0,
+   0.3,
+   -1
+  ],
+  "spec": "균열폭 0.30mm",
+  "seed": 16,
+  "S": 1,
+  "E": 2
+ },
+ {
+  "id": "B-07",
+  "model": "bridge",
+  "member": "P2 교각 기둥",
+  "name": "P2 교각 기둥 중간부",
+  "type": "crack",
+  "level": 2,
+  "pos": [
+   6,
+   3.5,
+   2.62
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "spec": "균열폭 0.2mm",
+  "seed": 17,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-08",
+  "model": "bridge",
+  "member": "거더 G4",
+  "name": "G4 거더 중앙부 (P1~P2)",
+  "type": "crack",
+  "level": 3,
+  "pos": [
+   0,
+   7.3,
+   3.26
+  ],
+  "dir": [
+   0,
+   0.1,
+   1
+  ],
+  "spec": "휨 균열 0.35mm, 우수 노출",
+  "seed": 18,
+  "S": 3,
+  "E": 2
+ },
+ {
+  "id": "B-09",
+  "model": "bridge",
+  "member": "A2 교대",
+  "name": "A2 교대 접속부",
+  "type": "settle",
+  "level": 4,
+  "pos": [
+   19,
+   1.5,
+   -4.26
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "spec": "단차 20mm 이상, 배수 불량",
+  "seed": 19,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-10",
+  "model": "bridge",
+  "member": "P1 교각 캡",
+  "name": "P1 교각 캡 단부",
+  "type": "leak",
+  "level": 3,
+  "pos": [
+   -6,
+   6.2,
+   -3.52
+  ],
+  "dir": [
+   0,
+   0.1,
+   -1
+  ],
+  "spec": "누수 + 백태 적층",
+  "seed": 20,
+  "S": 3,
+  "E": 3
+ },
+ {
+  "id": "B-11",
+  "model": "bridge",
+  "member": "난간·파라펫",
+  "name": "우측 연석 (중앙)",
+  "type": "crack",
+  "level": 1,
+  "pos": [
+   -3,
+   9.2,
+   -4.16
+  ],
+  "dir": [
+   0,
+   0.3,
+   -1
+  ],
+  "spec": "헤어크랙 0.1mm 미만",
+  "seed": 21,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-12",
+  "model": "bridge",
+  "member": "P2 교각 캡",
+  "name": "P2 교각 캡",
+  "type": "leak",
+  "level": 2,
+  "pos": [
+   6,
+   6.2,
+   3.52
+  ],
+  "dir": [
+   0,
+   0.1,
+   1
+  ],
+  "spec": "표면 습윤",
+  "seed": 22,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-13",
+  "model": "bridge",
+  "member": "데크 슬래브",
+  "name": "슬래브 하면 (A1~P1)",
+  "type": "rebar",
+  "level": 5,
+  "pos": [
+   -12,
+   8,
+   -0.2
+  ],
+  "dir": [
+   0,
+   -0.6,
+   1
+  ],
+  "spec": "철근 단면 감소 15%, 파단 징후",
+  "seed": 23,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-14",
+  "model": "bridge",
+  "member": "거더 G1",
+  "name": "G1 거더 중앙부 (A1~P1)",
+  "type": "crack",
+  "level": 1,
+  "pos": [
+   -10,
+   7.3,
+   -3.26
+  ],
+  "dir": [
+   0,
+   0.1,
+   -1
+  ],
+  "spec": "균열 없음",
+  "seed": 24,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-15",
+  "model": "bridge",
+  "member": "A1 교대",
+  "name": "A1 교대 후면부",
+  "type": "crack",
+  "level": 2,
+  "pos": [
+   -19,
+   3.5,
+   4.26
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "spec": "균열폭 0.2mm",
+  "seed": 25,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "B-16",
+  "model": "bridge",
+  "member": "P1 교각 기둥",
+  "name": "P1 교각 기둥 중간부",
+  "type": "spall",
+  "level": 1,
+  "pos": [
+   -6,
+   4,
+   2.62
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "spec": "박리·박락 없음",
+  "seed": 26,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-01",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "천단부 (STA 6)",
+  "type": "crack",
+  "level": 1,
+  "pos": [
+   -1.676,
+   8.604,
+   -14
+  ],
+  "dir": [
+   0.342,
+   -0.94,
+   0
+  ],
+  "spec": "헤어크랙 0.1mm 미만",
+  "seed": 31,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-02",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "좌측 벽체 (STA 12)",
+  "type": "crack",
+  "level": 2,
+  "pos": [
+   -4.604,
+   5.676,
+   -8
+  ],
+  "dir": [
+   0.94,
+   -0.342,
+   0
+  ],
+  "spec": "균열폭 0.2mm",
+  "seed": 32,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-03",
+  "model": "tunnel",
+  "member": "1차 라이닝(숏크리트)",
+  "name": "좌측 벽체 배면 (STA 17)",
+  "type": "leak",
+  "level": 3,
+  "pos": [
+   -5.479,
+   4.479,
+   -3
+  ],
+  "dir": [
+   0.996,
+   -0.087,
+   0
+  ],
+  "spec": "지속 누수 + 백태 적층",
+  "seed": 33,
+  "S": 3,
+  "E": 3
+ },
+ {
+  "id": "T-04",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "천단부 (STA 26)",
+  "type": "spall",
+  "level": 4,
+  "pos": [
+   -0.427,
+   8.881,
+   6
+  ],
+  "dir": [
+   0.087,
+   -0.996,
+   0
+  ],
+  "spec": "면적비 8%, 주철근 노출 시작",
+  "seed": 34,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-05",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "좌측 하부 (STA 30)",
+  "type": "crack",
+  "level": 3,
+  "pos": [
+   -4.014,
+   1.189,
+   10
+  ],
+  "dir": [
+   0.819,
+   0.574,
+   0
+  ],
+  "spec": "균열폭 0.32mm + 백태",
+  "seed": 35,
+  "S": 2,
+  "E": 3
+ },
+ {
+  "id": "T-06",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "좌측 하부 (STA 8)",
+  "type": "leak",
+  "level": 2,
+  "pos": [
+   -1.676,
+   -0.604,
+   -12
+  ],
+  "dir": [
+   0.342,
+   0.94,
+   0
+  ],
+  "spec": "표면 습윤",
+  "seed": 36,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-07",
+  "model": "tunnel",
+  "member": "배수구조물(측구)",
+  "name": "좌측 측구 (STA 30)",
+  "type": "spall",
+  "level": 2,
+  "pos": [
+   -3.2,
+   0.4,
+   10
+  ],
+  "dir": [
+   0,
+   1,
+   0.35
+  ],
+  "spec": "표면 스케일링 1% 미만",
+  "seed": 37,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-08",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "우측 하부 (STA 34)",
+  "type": "crack",
+  "level": 2,
+  "pos": [
+   2.45,
+   -0.244,
+   14
+  ],
+  "dir": [
+   -0.5,
+   0.866,
+   0
+  ],
+  "spec": "균열폭 0.2mm",
+  "seed": 38,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-09",
+  "model": "tunnel",
+  "member": "2차 라이닝",
+  "name": "천단부 (STA 36)",
+  "type": "spall",
+  "level": 1,
+  "pos": [
+   -3.15,
+   7.754,
+   16
+  ],
+  "dir": [
+   0.643,
+   -0.766,
+   0
+  ],
+  "spec": "박리·박락 없음",
+  "seed": 39,
+  "S": null,
+  "E": null
+ },
+ {
+  "id": "T-10",
+  "model": "tunnel",
+  "member": "노면 슬래브",
+  "name": "노면 (STA 4)",
+  "type": "settle",
+  "level": 1,
+  "pos": [
+   0,
+   0.05,
+   -16
+  ],
+  "dir": [
+   0,
+   1,
+   0.4
+  ],
+  "spec": "단차 0mm",
+  "seed": 40,
+  "S": null,
+  "E": null
+ }
+]

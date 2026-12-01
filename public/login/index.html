@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 · 시설물 안전 점검 플랫폼</title>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="login-body">
+<main class="login-card">
+  <h1>시설물 안전 점검 플랫폼</h1>
+  <p class="note">계정에 배정된 현장의 자료만 볼 수 있습니다.</p>
+  <form id="loginForm" autocomplete="on">
+    <label class="f" for="loginId">아이디</label>
+    <input type="text" id="loginId" name="username" autocomplete="username" required autofocus>
+    <label class="f" for="password">비밀번호</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <div id="loginError" class="banner" role="alert" hidden></div>
+    <button class="btn pri big" id="loginBtn" type="submit">로그인</button>
+  </form>
+</main>
+<script type="module" src="/login/login.js"></script>
+</body>
+</html>
